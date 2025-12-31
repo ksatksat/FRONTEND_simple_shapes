@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple JS Shapes App</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+
+        canvas {
+            border: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="shapesCanvas" width="500" height="500"></canvas>
+
+    <script>
+        // Get the canvas element and its 2D context
+        const canvas = document.getElementById('shapesCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Function to draw a filled rectangle
+        function drawRectangle(x, y, width, height, color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, width, height);
+        }
+
+        // Function to draw a filled triangle given three points
+        function drawTriangle(p1, p2, p3, color) {
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.lineTo(p3.x, p3.y);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Function to draw a sphere-like circle with radial gradient
+        function drawSphere(x, y, radius) {
+            // Create radial gradient (from center to edge)
+            const gradient = ctx.createRadialGradient(x - radius / 3, y - radius / 3, radius / 10, x, y, radius);
+            gradient.addColorStop(0, '#ffffff');      // highlight
+            gradient.addColorStop(0.5, '#66ccff');    // mid-tone
+            gradient.addColorStop(1, '#003366');      // shadow
+
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw a rectangle (x, y, width, height)
+        drawRectangle(50, 50, 150, 100, '#ff6666');
+
+        // Draw an upright triangle
+        const upTri = [
+            { x: 300, y: 150 },
+            { x: 250, y: 300 },
+            { x: 350, y: 300 }
+        ];
+        drawTriangle(upTri[0], upTri[1], upTri[2], '#66ff66');
+
+        // Draw an upside-down triangle
+        const downTri = [
+            { x: 300, y: 350 },
+            { x: 250, y: 200 },
+            { x: 350, y: 200 }
+        ];
+        drawTriangle(downTri[0], downTri[1], downTri[2], '#6666ff');
+
+        // Draw a sphere-like circle (centerX, centerY, radius)
+        drawSphere(150, 350, 75);
+    </script>
+</body>
+
+</html>
